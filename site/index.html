@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习本</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="bar-title" href="index.html"><em id="bar-book"></em><span>学习本</span></a>
+  <div class="bar-where">目录</div>
+</header>
+
+<section class="hero" style="grid-template-columns: 1fr;">
+  <div class="hero-text">
+    <p class="kicker" id="kicker"></p>
+    <h1 id="book-title"></h1>
+    <p class="hero-en">一节一页。读正文，玩实验台，翻术语卡，做自测。</p>
+    <p class="hero-meta" id="summary"></p>
+  </div>
+</section>
+
+<main class="toc" id="toc"></main>
+
+<footer class="foot">
+  <p id="credit"></p>
+</footer>
+
+<script src="data/toc.js"></script>
+<script>
+/* Index page: lists chapters and sections, with reading state from localStorage. */
+(function () {
+  'use strict';
+  const book = window.BOOK;
+  const root = document.getElementById('toc');
+  document.title = '目录 · ' + book.title + ' 学习本';
+  document.getElementById('bar-book').textContent = book.title;
+  document.getElementById('kicker').textContent = book.kicker || '';
+  const h1 = document.getElementById('book-title');
+  h1.append(document.createTextNode(book.title), document.createElement('br'), document.createTextNode('学习本'));
+  document.getElementById('credit').innerHTML = book.credit || '';
+  function read(key) {
+    try {
+      const raw = localStorage.getItem('sb.' + key);
+      return raw === null ? null : JSON.parse(raw);
+    } catch (err) {
+      return null;
+    }
+  }
+  let ready = 0;
+  let visited = 0;
+  book.chapters.forEach((ch) => {
+    const h = document.createElement('h2');
+    h.className = 'toc-ch';
+    const n = document.createElement('span');
+    n.className = 'n';
+    n.textContent = 'CHAPTER ' + ch.n;
+    h.append(n, document.createTextNode(ch.zh));
+    const en = document.createElement('p');
+    en.className = 'toc-en';
+    en.textContent = ch.en;
+    const list = document.createElement('ol');
+    list.className = 'toc-list';
+    ch.sections.forEach((sec) => {
+      const li = document.createElement('li');
+      const row = document.createElement(sec.ready ? 'a' : 'span');
+      row.className = 'toc-row';
+      if (sec.ready) row.href = sec.file;
+      const id = document.createElement('span');
+      id.className = 'id';
+      id.textContent = sec.id;
+      const title = document.createElement('span');
+      const zh = document.createElement('b');
+      zh.textContent = sec.zh;
+      const enTitle = document.createElement('em');
+      enTitle.textContent = sec.en;
+      title.append(zh, enTitle);
+      const state = document.createElement('span');
+      state.className = 'state';
+      if (!sec.ready) {
+        state.textContent = sec.book || '还没做';
+        if (sec.book) row.classList.add('book');
+      } else {
+        ready += 1;
+        const score = read('score.' + sec.id);
+        if (read('visited.' + sec.id)) {
+          visited += 1;
+          state.classList.add('read');
+          state.textContent = score && score.done ? '已读 · 自测 ' + score.right + '/' + score.total : '已读';
+        } else {
+          state.textContent = '未读';
+        }
+      }
+      row.append(id, title, state);
+      li.appendChild(row);
+      list.appendChild(li);
+    });
+    root.append(h, en, list);
+  });
+  document.getElementById('summary').textContent = '已完成 ' + ready + ' 节 · 你读过 ' + visited + ' 节';
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>§12.1 孟德尔的实验与概率法则 · Biology 2e 学习本</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/widgets/s12-1.css">
+</head>
+<body class="gloss-first">
+
+<header class="bar">
+  <a class="bar-title" href="../index.html"><em>Biology 2e</em><span>学习本</span></a>
+  <div class="bar-where">Chapter 12 · §12.1</div>
+  <div class="bar-tools">
+    <div class="seg-ctl" role="group" aria-label="中文注释">
+      <span class="seg-label">中文注释</span>
+      <button data-gloss="first" class="on">首次</button>
+      <button data-gloss="all">全部</button>
+      <button data-gloss="none">关</button>
+    </div>
+    <button class="btn-ghost" id="open-glossary">术语表</button>
+  </div>
+</header>
+<div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+
+<section class="hero no-terms">
+  <div class="hero-text">
+    <p class="kicker">Chapter 12 · Section 12.1</p>
+    <h1>三万株豌豆，<br>和一个 3:1</h1>
+    <p class="hero-en">Mendel’s Experiments and the Laws of Probability</p>
+    <p class="lede"><span class="year">1865</span>年，一位修道士报告了他在近三万株豌豆上做的杂交实验。他发现性状不会混合，还能用概率算出后代的比例。</p>
+    <p class="hero-meta">约 15 分钟 · 3 张原书图 · 3 张原书表 · 1 个实验台 · 3 道自测</p>
+  </div>
+  <div class="hero-fig">
+    <img class="s12-1-hero-img zoomable" src="../img/ch12/fig-12-1.jpg" alt="一株豌豆的藤蔓和豆荚" data-cap="Figure 12.1 · 孟德尔用成千上万株豌豆做实验，找到了遗传学的基本规律。图片：Jerry Kirkhart 作品的修改版。">
+    <p class="hero-note">Figure 12.1 · 孟德尔的实验材料：豌豆。图片：Jerry Kirkhart 作品的修改版。</p>
+  </div>
+</section>
+
+<div class="page">
+  <nav class="rail no-terms" aria-label="本节地图">
+    <p class="rail-h">本节地图</p>
+    <ol>
+      <li><a href="#b1">修道院里的科学家</a></li>
+      <li><a href="#b2">混合说</a></li>
+      <li><a href="#b3">为什么选豌豆</a></li>
+      <li><a href="#b4">杂交和三代</a></li>
+      <li><a href="#b5">实验台</a></li>
+      <li><a href="#b6">七组结果</a></li>
+      <li><a href="#b7">显性和隐性</a></li>
+      <li><a href="#b8">概率</a></li>
+      <li><a href="#b9">乘法和加法</a></li>
+      <li><a href="#b10">小结</a></li>
+      <li><a href="#cards-sec">术语卡</a></li>
+      <li><a href="#quiz-sec">自测</a></li>
+    </ol>
+  </nav>
+
+  <main class="prose" id="lesson">
+
+    <section class="beat" id="b1">
+      <h2><span class="n">01</span>修道院里的科学家</h2>
+      <p>Johann Gregor Mendel 生于 1822 年，卒于 1884 年。他一辈子都在学习和教书，也是一位虔诚的信徒。年轻时他加入了 Brno 的圣托马斯奥古斯丁修道院，Brno 在今天的捷克共和国。修道院资助他在中学和大学里教物理、植物学和自然科学。</p>
+
+      <figure class="plate s12-1-portrait">
+        <img class="zoomable" src="../img/ch12/fig-12-2.jpg" alt="Johann Gregor Mendel 的肖像照">
+        <figcaption><b>Figure 12.2</b>Johann Gregor Mendel，被看作遗传学之父。</figcaption>
+      </figure>
+
+      <p>1856 年，他开始了一项持续十年的研究，看遗传在蜜蜂和植物里怎样进行。最后他把豌豆定为主要的 model system。Model system 指一种特性方便研究的生物，人们在它身上研究某个生物学现象，再把结论推广到别的生物。</p>
+      <p>1865 年，他在当地的自然史学会报告了近 30,000 株豌豆的实验结果。他展示了两件事。第一，各个性状从亲代传到子代时，彼此独立。第二，性状的传递有显性和隐性两种模式。1866 年，他把这项工作以 <em>Experiments in Plant Hybridization</em>（《植物杂交实验》）为题，发表在 Brünn 自然史学会的会刊上。</p>
+      <aside class="mnote">原书脚注给出了原始文献：Mendel 1865 年的德文论文 <em>Versuche über Pflanzenhybriden</em>，以及 mendelweb.org 上的英译本。</aside>
+    </section>
+
+    <section class="beat" id="b2">
+      <h2><span class="n">02</span>当时的主流：混合说</h2>
+      <p>这项工作发表后几乎没人注意。当时的科学界相信 blending theory，也就是混合遗传说。这种理论认为，父母双方的性状在后代身上混在一起，后代的外表介于两者之间。原来的亲代性状在混合中丢失了，或者被吸收掉了。今天我们知道这是错的。</p>
+      <p>这个错误的理论之所以显得可信，是因为 continuous variation，也就是连续变异。身高这样的性状由许多基因共同决定，在人群里从矮到高连续分布。孩子的身高常常落在父母之间，看起来就像父母“混合”的结果。</p>
+      <p>Mendel 研究的性状不一样。它们分成界限分明的几类，比如花要么是紫色，要么是白色，这叫 discontinuous variation，不连续变异。选了这样的性状，他才能在实验里直接看出：性状在后代身上既没有混合，也没有被吸收。它们保持着各自的样子，并且能继续往下传。</p>
+      <p>1868 年，Mendel 当上了修道院院长，把精力转向了院务，不再做科学研究。他生前没有因为这些贡献得到承认。直到 1900 年，他的工作才被重新发现，并被别人重复出来。那时的科学家已经快要发现遗传的染色体基础了。</p>
+    </section>
+
+    <section class="beat" id="b3">
+      <h2><span class="n">03</span>为什么选豌豆</h2>
+      <p>Mendel 用的是园艺豌豆 <em>Pisum sativum</em>。这个物种有三个对他很有利的特点。</p>
+      <p>第一，它天然 self-fertilize，也就是自花授粉：花粉在同一朵花里遇到卵细胞。而且花瓣要等授完粉才张开，别的植株的花粉进不来。这样一代代自交下来，豌豆高度近交，成了 true-breeding，也就是纯种：后代总是长得和亲本一样。用纯种做实验，就不会因为亲本本身不纯而在后代里冒出意料之外的性状。</p>
+      <p>第二，豌豆一季就能长成。所以在比较短的时间里，就能观察好几代。</p>
+      <p>第三，豌豆可以同时大量种植。数量一大，Mendel 就能判断自己看到的结果不是偶然。这一点在本节后半段讲概率时还会回来。</p>
+    </section>
+
+    <section class="beat" id="b4">
+      <h2><span class="n">04</span>杂交，和三代植株</h2>
+      <p>Mendel 做的是 hybridization，杂交：让两个性状不同的纯种个体交配。豌豆本来自己给自己授粉，所以杂交要靠手工。他把一个品种成熟植株 anther（花药）上的花粉，转移到另一个品种成熟植株的 stigma（柱头）上。</p>
+      <p>这里需要一点植物学背景。在植物里，pollen（花粉）携带雄配子，也就是精子。Stigma 是一个黏性的器官，它粘住花粉，让精子沿着 pistil（雌蕊）往下走，到达下方的雌配子，也就是卵细胞。</p>
+      <p>还有一个麻烦：接受花粉的那株豌豆可能先给自己授了粉，那样结果就乱了。为了防止这一点，Mendel 在花药成熟之前，就把这株植物每一朵花里的花药全部摘掉。</p>
+      <p>第一轮杂交用的植株叫 P0，即亲代第一代。每次杂交后，Mendel 收集 P0 植株结的种子，第二季种下去。长出来的后代叫 F1，第一子代；filial 的意思是“子女的”。他观察完 F1 的性状，就让 F1 照常自花授粉，收种子再种，得到 F2，第二子代。实验还继续做到了 F3、F4 等后面几代，但真正引人注意、后来成为他那几条假说基础的，是 P0、F1、F2 这三代里各性状的比例。</p>
+
+      <figure class="plate s12-1-tall">
+        <img class="zoomable" src="../img/ch12/fig-12-3.png" alt="纯种紫花和纯种白花杂交，F1 全为紫花，F2 中 705 株紫花、224 株白花">
+        <figcaption><b>Figure 12.3</b>Mendel 的一组杂交。P 代是纯种紫花和纯种白花。两者杂交得到的 F1 杂种全部开紫花。F1 自交后，F2 里大约四分之三开紫花，四分之一开白花：705 株紫花，224 株白花。</figcaption>
+      </figure>
+    </section>
+
+    <section class="beat" id="b5">
+      <h2><span class="n">05</span>实验台：自己种一遍</h2>
+      <p>下面的实验台按 Mendel 的步骤走三步。先在顶上选一个性状，七个性状都来自他 1865 年的论文。第一步做 P0 杂交，可以把花粉的方向反过来。第二步让 F1 自交，按不同数量播种，把你得到的比例和 Mendel 的真实数字放在一起比。第三步专门看样本大小：重复播种很多次，看比例怎样围着 3:1 摆动。</p>
+
+      <div class="bench" id="bench">
+        <div class="bench-tabs" role="tablist"></div>
+        <div class="bench-body">
+          <div class="bench-stage">
+            <div class="stage s12-1-stage" id="cross-stage"></div>
+          </div>
+          <div class="bench-info" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <aside class="mnote">实验台的随机播种按后面讲到的模型来：每株 F2 有 1/4 的机会表现 recessive trait。Mendel 的数字是真实计数，不是模拟出来的。</aside>
+    </section>
+
+    <section class="beat" id="b6">
+      <h2><span class="n">06</span>七组性状，同一种结果</h2>
+      <p>Mendel 在 1865 年的论文里，报告了七个特征的杂交结果，每个特征有两种对立的表现。这里要分清两个词。特征指花色、株高这样的可遗传项目；trait 指这个特征在外观上的一种具体表现，比如花色这个特征下的“白花”和“紫花”。七个特征是：株高、种子形状、种子颜色、花色、豆荚形状、豆荚颜色和花的位置。为了把每个特征研究透，他培育了大量 F1 和 F2 植株，光是 F2 就报告了 19,959 株。各组结果彼此一致。</p>
+      <p>以花色为例，看他具体怎么做。第一步是验证。他确认手上的白花植株和紫花植株都是纯种：无论看多少代，白花亲本自交的后代全开白花，紫花亲本自交的后代全开紫花。他还确认，除了花色，这些豌豆在外形上完全相同。</p>
+      <p>验证完，他把紫花植株的花粉授到白花植株的柱头上，收种子再种。结果 F1 杂种百分之百开紫花。按当时的混合说，杂种应该开淡紫色的花，或者一株上白花和紫花各占一半。也就是说，人们预期两种亲代性状会在后代身上融合。实际上，白花这个性状在 F1 里完全消失了。</p>
+      <p>Mendel 没有就此停手。他让 F1 自花授粉，在 F2 里数到 705 株紫花、224 株白花。705 除以 224 约等于 3.15，也就是大约 3:1。</p>
+      <div class="bignum no-terms"><b>3.15<sup>:1</sup></b><span>F2 里紫花对白花的比例，705 比 224</span></div>
+      <p>他还做了 reciprocal cross，正反交：一次用紫花作父本、白花作母本，另一次反过来，紫花作母本、白花作父本。两个方向得到的比例差不多。可见哪个亲本是雄、哪个是雌，不影响结果。</p>
+      <p>另外六个特征的 F1 和 F2 也和花色一样：两种性状里的一种在 F1 完全消失，到 F2 又以大约 3:1 的比例重新出现。下表是全部七组数字。</p>
+
+      <figure class="plate tbl">
+        <table>
+          <thead>
+            <tr><th>特征</th><th>P0 的两种性状</th><th>F1</th><th>F2 计数</th><th>F2 比例</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><em>Flower color</em><small>花色</small></td><td>Violet vs. white<small>紫 vs. 白</small></td><td>100% violet</td><td>705 violet<br>224 white</td><td>3.15:1</td></tr>
+            <tr><td><em>Flower position</em><small>花的位置</small></td><td>Axial vs. terminal<small>腋生 vs. 顶生</small></td><td>100% axial</td><td>651 axial<br>207 terminal</td><td>3.14:1</td></tr>
+            <tr><td><em>Plant height</em><small>株高</small></td><td>Tall vs. dwarf<small>高 vs. 矮</small></td><td>100% tall</td><td>787 tall<br>277 dwarf</td><td>2.84:1</td></tr>
+            <tr><td><em>Seed texture</em><small>种子形状</small></td><td>Round vs. wrinkled<small>圆 vs. 皱</small></td><td>100% round</td><td>5,474 round<br>1,850 wrinkled</td><td>2.96:1</td></tr>
+            <tr><td><em>Seed color</em><small>种子颜色</small></td><td>Yellow vs. green<small>黄 vs. 绿</small></td><td>100% yellow</td><td>6,022 yellow<br>2,001 green</td><td>3.01:1</td></tr>
+            <tr><td><em>Pea pod texture</em><small>豆荚形状</small></td><td>Inflated vs. constricted<small>饱满 vs. 缢缩</small></td><td>100% inflated</td><td>882 inflated<br>299 constricted</td><td>2.95:1</td></tr>
+            <tr><td><em>Pea pod color</em><small>豆荚颜色</small></td><td>Green vs. yellow<small>绿 vs. 黄</small></td><td>100% green</td><td>428 green<br>152 yellow</td><td>2.82:1</td></tr>
+          </tbody>
+        </table>
+        <figcaption><b>Table 12.1</b>Mendel 豌豆杂交的结果。每一行是一个特征。“P0 的两种性状”是参与杂交的两个纯种亲本各自的表现。F1 一栏说明杂种全部表现哪一种。F2 一栏是两种表现各自的株数，最后一栏是前者除以后者。七行的比例都落在 2.82 到 3.15 之间，接近 3:1。</figcaption>
+      </figure>
+      <aside class="mnote">表中豆荚形状的英文原文是 pea pod texture，正文列举七个特征时写作 pea pod size。指的是同一个特征。</aside>
+    </section>
+
+    <section class="beat" id="b7">
+      <h2><span class="n">07</span>显性和隐性</h2>
+      <p>汇总了成千上万株的结果之后，Mendel 把每对性状分成两类：表现出来的和潜藏的。他分别称之为 dominant（显性）性状和 recessive（隐性）性状。</p>
+      <p>Dominant trait 在杂交中原样传下去，杂种身上看到的就是它。Recessive trait 在杂交的后代里潜藏起来，看不见了。但到了杂种的后代里，它又会重新出现。以花色为例，紫花是 dominant trait，白花是 recessive trait。</p>
+      <p class="pull">隐性性状在 F2 重新出现，说明它在 F1 里一直完整地保存着，没有被混掉。</p>
+      <p>Mendel 据此提出：植株对花色这个特征各带两份拷贝。每个亲本把自己两份中的一份传给后代，两份在后代身上会合。</p>
+      <p>由此还能推出两点。看到一株植物表现 dominant trait，它的遗传组成有两种可能：两份都是显性版本，或者一份显性、一份隐性。反过来，看到一株植物表现 recessive trait，就说明它身上没有任何显性版本。</p>
+      <p>那么，为什么他一次又一次得到 3:1？要理解他怎样从这些比例推出遗传的基本机制，得先补一点概率。</p>
+    </section>
+
+    <section class="beat" id="b8">
+      <h2><span class="n">08</span>概率是什么</h2>
+      <p>概率是对“某件事有多大可能发生”的数学度量，有两种算法。</p>
+      <p>Empirical probability，经验概率，来自观察：用这件事实际发生的次数，除以它有机会发生的总次数。Mendel 的数字就属于这一种。Theoretical probability，理论概率，来自对过程的了解：用预期它发生的次数，除以它可能发生的总次数。算理论概率的前提是知道事件怎样产生，并且假定各个单独结果的可能性相等。</p>
+      <p>概率为 1，表示这件事一定发生；概率为 0，表示一定不发生。豌豆结出一粒圆种子，就是一个遗传事件的例子。</p>
+      <p>Mendel 用这个事件做过演示。一个亲本结圆种子、另一个结皱种子，两者都是纯种。它们的 F1 后代结圆种子的概率是 1。F1 自交以后，任意一株 F2 结圆种子的概率变成四分之三。换句话说，在一大群随机挑出来的 F2 后代里，预期 75% 结圆种子，25% 结皱种子。靠大量杂交，Mendel 能算出这些概率，并用它们预测别的杂交会得到什么。</p>
+    </section>
+
+    <section class="beat" id="b9">
+      <h2><span class="n">09</span>乘法法则和加法法则</h2>
+      <p>Mendel 证明了豌豆把性状当作一个个分立的单位从亲代传到子代。他还发现，不同的特征，比如种子颜色和种子形状，是彼此独立地传递的，可以分开做概率分析。</p>
+      <p>例子是这样的：拿结绿色皱种子的植株和结黄色圆种子的植株杂交，后代里只看颜色，黄对绿仍是 3:1；只看形状，圆对皱也是 3:1。颜色和形状互不影响。</p>
+      <aside class="mnote">原书此处写的是 “3:1 ratio of wrinkled:round”。按 Table 12.1，round 是显性，3 份的应该是圆种子，所以这里按 round:wrinkled 讲。</aside>
+
+      <h3 class="s12-1-h3">乘法法则：“和”</h3>
+      <p>性状独立传递，正好可以用概率的 product rule，乘法法则。它说：两件独立的事同时发生的概率，等于各自单独发生的概率相乘。</p>
+      <p>用一个例子说明。同时掷一颗六面骰子（记作 D）、抛一枚一美分硬币（记作 P）。骰子可能是 1 到 6 中的任一个数，记作 D1 到 D6；硬币可能正面朝上（PH）或反面朝上（PT）。骰子的结果不影响硬币，硬币的结果也不影响骰子。两者合起来一共 12 种结果，每种出现的可能性相等。</p>
+
+      <figure class="plate tbl s12-1-dice">
+        <table>
+          <thead>
+            <tr><th>骰子 \ 硬币</th><th>PH（正面）</th><th>PT（反面）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>D1</td><td>D1 · PH</td><td>D1 · PT</td></tr>
+            <tr class="hit"><td>D2</td><td class="on">D2 · PH</td><td>D2 · PT</td></tr>
+            <tr><td>D3</td><td>D3 · PH</td><td>D3 · PT</td></tr>
+            <tr><td>D4</td><td>D4 · PH</td><td>D4 · PT</td></tr>
+            <tr><td>D5</td><td>D5 · PH</td><td>D5 · PT</td></tr>
+            <tr><td>D6</td><td>D6 · PH</td><td>D6 · PT</td></tr>
+          </tbody>
+        </table>
+        <figcaption><b>Table 12.2</b>同时掷骰子、抛硬币的 12 种等可能结果。原书把它们列成一长列；这里排成 6 行 2 列，每格是一种组合。亮起的格子是“掷出 2 并且正面朝上”，12 格里只占 1 格。</figcaption>
+      </figure>
+
+      <p>12 种结果里，骰子掷出 2 的有 2 种，概率 2/12，也就是 1/6。硬币正面朝上的有 6 种，概率 6/12，也就是 1/2。按乘法法则，“掷出 2 并且正面朝上”的概率是 1/6 × 1/2 = 1/12，和表里数出来的 1 格对得上。</p>
+      <p>注意描述里的“并且”（and）。看到“并且”，就用乘法法则。放到豌豆上：在两对性状的杂交，即 dihybrid cross 里，一株 F2 同时表现两个显性性状，比如种子又黄又圆，概率等于每个特征单独表现显性的概率相乘，也就是 3/4 × 3/4 = 9/16。</p>
+
+      <h3 class="s12-1-h3">加法法则：“或”</h3>
+      <p>另一种情况要用 sum rule，加法法则。它针对的是两个 mutually exclusive，也就是互斥的结果：两者不可能同时发生，而我们关心的结果可以经由不止一条路得到。加法法则说：两个互斥事件中，这一个发生或者那一个发生的概率，等于两者各自的概率相加。这一回要留意的是“或”（or）。</p>
+      <p>例子：同时抛一枚一美分硬币（P）和一枚两毛五硬币（Q），求“一枚正面、一枚反面”的概率。这个结果有两条路：一美分正面、两毛五反面（PH 和 QT），或者两毛五正面、一美分反面（QH 和 PT）。哪条路都算数。每条路本身是两件独立的事同时发生，所以先用乘法：(1/2) × (1/2) = 1/4。再用加法把两条路合起来：1/4 + 1/4 = 1/2。</p>
+      <p>同样的思路可以算 dihybrid cross 的 F2 里“恰好表现一个显性性状”的概率：黄而皱，或者绿而圆。前一条路是 3/4 × 1/4 = 3/16，后一条路是 1/4 × 3/4 = 3/16，相加得 6/16，即 3/8。</p>
+      <aside class="mnote">原书这里和上面 9/16 的地方各有一个算式，PDF 转文字时丢了。这两个数是按正文的规则和 3:1 比例算出来的。</aside>
+
+      <figure class="plate tbl">
+        <table>
+          <thead>
+            <tr><th>Product rule 乘法法则</th><th>Sum rule 加法法则</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>A、B 是独立事件。两者都发生（A 并且 B）的概率是 P<sub>A</sub> × P<sub>B</sub>。</td>
+              <td>A、B 是互斥事件。至少一个发生（A 或者 B）的概率是 P<sub>A</sub> + P<sub>B</sub>。</td>
+            </tr>
+          </tbody>
+        </table>
+        <figcaption><b>Table 12.3</b>两条法则对照。P 表示概率，下标表示是哪个事件的概率。</figcaption>
+      </figure>
+
+      <p>最后一个前提：要在实践中用概率法则，样本必须大。样本小，结果很容易被偶然因素带偏。Mendel 种了大量豌豆，所以能可靠地算出性状在 F2 里出现的概率。这个发现意味着，只要知道亲代的性状，在受精之前就能准确预测后代会是什么样子。实验台第三步演示的就是这一点。</p>
+    </section>
+
+    <section class="beat" id="b10">
+      <h2><span class="n">10</span>小结</h2>
+      <p>Mendel 选对了材料和性状。豌豆自花授粉、容易得到纯种、一季一代、能大量种植；他研究的性状界限分明，所以能看出性状没有混合。</p>
+      <p>纯种杂交，F1 只表现一种性状，也就是 dominant trait；F1 自交，被藏起来的 recessive trait 在 F2 重新出现，七个特征都接近 3:1。正反交的结果相同。</p>
+      <p>他据此提出，每个植株对一个特征带两份拷贝，每个亲本传一份给后代。</p>
+      <p>独立事件同时发生，概率相乘；互斥结果任一发生，概率相加。这两条法则只有在大样本上才能和观察对得上。</p>
+      <p class="endmark no-terms">§12.1 完</p>
+    </section>
+
+    <section class="beat extra" id="cards-sec">
+      <h2><span class="n">卡</span>术语卡</h2>
+      <p class="hint no-terms">先看英文，想出中文和含义，再点卡片翻面核对。</p>
+      <div class="cards no-terms" id="cards"></div>
+    </section>
+
+    <section class="beat extra" id="quiz-sec">
+      <h2><span class="n">测</span>自测</h2>
+      <p class="hint no-terms">三道题，选完立刻给解释。答题记录保存在这台电脑的浏览器里。</p>
+      <div class="quiz" id="quiz"></div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="foot no-terms">
+  <p>改编自 <em>Biology 2e</em> §12.1（Mary Ann Clark, Jung Choi, Matthew Douglas，©2026 Rice University），原书按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 授权，本页按同一许可发布。Access for free at <a href="https://openstax.org/details/books/biology-2e">openstax.org</a>.</p>
+</footer>
+
+<aside class="drawer no-terms" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <h3>术语表</h3>
+    <button class="btn-ghost" id="close-glossary" aria-label="关闭">关闭</button>
+  </div>
+  <input type="search" id="glossary-search" placeholder="搜索英文或中文" autocomplete="off">
+  <dl id="glossary-list"></dl>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="lightbox" id="lightbox" aria-hidden="true"><img alt=""><p></p></div>
+
+<script src="../data/toc.js"></script>
+<script src="../data/s12-1.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/widgets/s12-1.js"></script>
+</body>
+</html>
