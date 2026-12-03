@@ -2,7 +2,7 @@
 
 Turn a textbook into an interactive study site, one page per section. Each page carries a full lesson (not a summary), every figure with its own caption, a hover glossary between English terms and Chinese, flashcards, a short self-test, and one hand-built interactive that lets the reader operate the section's key mechanism.
 
-Pages are written by AI agents ([Claude Code](https://claude.com/claude-code)), one section per agent. Everything an agent needs to know is in a written spec, and a script checks each page before a separate review pass looks at it in a browser. **Live demo:** _link added after GitHub Pages is on_.
+Pages are written by AI agents ([Claude Code](https://claude.com/claude-code)), one section per agent. Everything an agent needs to know is in a written spec, and a script checks each page before a separate review pass looks at it in a browser. **Live demo:** https://qwyeen.github.io/study-book/
 
 ## How the pipeline runs
 
